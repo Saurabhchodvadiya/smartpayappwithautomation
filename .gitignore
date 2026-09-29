@@ -1,0 +1,24 @@
+# IntelliJ / WebStorm
+.idea/
+*.iml
+
+# Spring Boot for Eclipse
+.metadata/
+backend/data/
+
+# Python bytecode cache
+__pycache__/
+
+# Database
+data/*
+
+# macOS Finder metadata
+.DS_Store
+
+# VS Code 
+
+# JVM crash logs
+hs_err_pid*.log
+backend/hs_err_pid*.log.DS_Store
+config.bat
+node_modules

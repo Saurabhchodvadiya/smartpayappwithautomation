@@ -1,0 +1,52 @@
+package com.saurabh.SmartPay_BackEnd.unitTests;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.Mockito;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import com.saurabh.SmartPay_BackEnd.config.EncoderConfig;
+import com.saurabh.SmartPay_BackEnd.domain.entities.user.User;
+import com.saurabh.SmartPay_BackEnd.repositories.user.UserRepository;
+import com.saurabh.SmartPay_BackEnd.services.user.UserService;
+import com.saurabh.SmartPay_BackEnd.services.user.UserServiceImpl;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+
+@ExtendWith(MockitoExtension.class)
+public class UserSignUpTest {
+
+    @Mock
+    UserRepository mockUserRepo;
+
+    EncoderConfig encoderConfig;
+
+    UserService userService;
+
+    @BeforeEach
+    void setup() {
+        encoderConfig = new EncoderConfig();
+        userService = new UserServiceImpl(mockUserRepo, encoderConfig);
+    }
+
+    @Test
+    void test_userService_signUpUser_CallsUserRepo_And_SavesUser() {
+        //User newUser = new User("john@gmail.com", "12345");
+        User newUser = User.builder()
+                .firstName("John")
+                .lastName("Doe")
+                .email("john@gmail.com")
+                .password("AweS1234!")
+                .build();
+
+        Mockito.when(mockUserRepo.save(newUser)).thenReturn(newUser);
+        User expectedUser = userService.signUpUser(newUser);
+
+        verify(mockUserRepo, times(1)).save(newUser);
+        assertEquals(expectedUser, newUser);
+    }
+    
+}

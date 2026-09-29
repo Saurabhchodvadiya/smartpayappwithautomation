@@ -1,0 +1,131 @@
+Feature: Login functionality # features/F1_TestLogin.feature:1
+
+  Background:   # features/F1_TestLogin.feature:3
+
+  Scenario Outline: Login attempt with invalid credentials -- @1.1       # features/F1_TestLogin.feature:14
+    Given the user opens the SmartPay login page                         # steps/common_steps.py:11
+    When the user enters an invalid "testing@example.com" or "Test@1234" # steps/common_steps.py:35
+    And the user clicks the login button                                 # steps/common_steps.py:42
+    Then an error message should be displayed                            # steps/common_steps.py:57
+    And the user should remain on the login page                         # steps/common_steps.py:62
+
+  Scenario Outline: Successful login with valid credentials -- @1.1     # features/F1_TestLogin.feature:26
+    Given the user opens the SmartPay login page                        # steps/common_steps.py:11
+    When the user enters a valid "test@example.com" and "Test@1234"     # steps/common_steps.py:28
+    And the user clicks the login button                                # steps/common_steps.py:42
+    And the user verifies login attempt with otp for "test@example.com" # steps/common_steps.py:47
+    And the user clicks the verify code button                          # steps/common_steps.py:52
+    Then a welcome message should be displayed                          # steps/common_steps.py:67
+    And the user should be redirected to the dashboard                  # steps/common_steps.py:77
+
+Feature: Manage recurring payments # features/F2_ManageRecurringPayments.feature:1
+
+  Background:   # features/F2_ManageRecurringPayments.feature:3
+
+  Scenario Outline: View and manage recurring payments -- @1.1      # features/F2_ManageRecurringPayments.feature:19
+    Given the user opens the SmartPay login page                    # steps/common_steps.py:11
+    And the user logs in with valid credentials                     # steps/common_steps.py:16
+    And a welcome message should be displayed                       # steps/common_steps.py:72
+    And the user should be redirected to the dashboard              # steps/common_steps.py:82
+    And the user clicks the hamburger menu                          # steps/common_steps.py:87
+    And the user clicks the recurring payments nav link             # steps/common_steps.py:92
+    When the user clicks on the "Subscriptions" tab                 # steps/common_steps.py:97
+    Then the user sees recurring payments                           # steps/common_steps.py:102
+      Traceback (most recent call last):
+        File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\behave\model.py", line 1329, in run
+          match.run(runner.context)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^
+        File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\behave\matchers.py", line 98, in run
+          self.func(context, *args, **kwargs)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "steps\common_steps.py", line 104, in step_user_sees_recurring_payments
+          assert not RecurringPaymentsPage(context.page).is_recurring_payments_list_empty()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      AssertionError
+
+    And the user should have the option to edit a recurring payment # None
+    And the user has the option to cancel a recurring payment       # None
+
+  Scenario Outline: Modify and save recurring payment -- @1.1   # features/F2_ManageRecurringPayments.feature:30
+    Given the user opens the SmartPay login page                # steps/common_steps.py:11
+    And the user logs in with valid credentials                 # steps/common_steps.py:16
+    And a welcome message should be displayed                   # steps/common_steps.py:72
+    And the user should be redirected to the dashboard          # steps/common_steps.py:82
+    And the user clicks the hamburger menu                      # steps/common_steps.py:87
+    And the user clicks the recurring payments nav link         # steps/common_steps.py:92
+    When the user edits a recurring payment                     # steps/common_steps.py:129
+    And the edit pop-up appears                                 # steps/common_steps.py:134
+      Traceback (most recent call last):
+        File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\behave\model.py", line 1329, in run
+          match.run(runner.context)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^
+        File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\behave\matchers.py", line 98, in run
+          self.func(context, *args, **kwargs)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "steps\common_steps.py", line 136, in step_edit_popup_visible
+          assert RecurringPaymentsPage(context.page).is_edit_modal_displayed()
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+      AssertionError
+
+    And the user modifies the "Amount" to "30.00"               # None
+    And the user selects Save and Continue                      # None
+    Then a success message is displayed                         # None
+
+  Scenario: Cancel editing or make no changes           # features/F2_ManageRecurringPayments.feature:32
+    Given the user opens the SmartPay login page        # steps/common_steps.py:11
+    And the user logs in with valid credentials         # steps/common_steps.py:16
+    And a welcome message should be displayed           # steps/common_steps.py:72
+    And the user should be redirected to the dashboard  # steps/common_steps.py:82
+    And the user clicks the hamburger menu              # steps/common_steps.py:87
+    And the user clicks the recurring payments nav link # steps/common_steps.py:92
+    When the user edits a recurring payment             # steps/common_steps.py:129
+    And the edit pop-up appears                         # steps/common_steps.py:134
+      Traceback (most recent call last):
+        File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\behave\model.py", line 1329, in run
+          match.run(runner.context)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^
+        File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\behave\matchers.py", line 98, in run
+          self.func(context, *args, **kwargs)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "steps\common_steps.py", line 136, in step_edit_popup_visible
+          assert RecurringPaymentsPage(context.page).is_edit_modal_displayed()
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+      AssertionError
+
+    And the user selects Cancel in the edit dialog      # None
+    Then no updates are saved                           # None
+
+  Scenario: Cancelling an active recurring payment              # features/F2_ManageRecurringPayments.feature:38
+    Given the user opens the SmartPay login page                # steps/common_steps.py:11
+    And the user logs in with valid credentials                 # steps/common_steps.py:16
+    And a welcome message should be displayed                   # steps/common_steps.py:72
+    And the user should be redirected to the dashboard          # steps/common_steps.py:82
+    And the user clicks the hamburger menu                      # steps/common_steps.py:87
+    And the user clicks the recurring payments nav link         # steps/common_steps.py:92
+    When the user selects to cancel an active recurring payment # steps/common_steps.py:184
+    And a cancellation prompt appears to confirm                # steps/common_steps.py:189
+      Traceback (most recent call last):
+        File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\behave\model.py", line 1329, in run
+          match.run(runner.context)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^
+        File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\behave\matchers.py", line 98, in run
+          self.func(context, *args, **kwargs)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "steps\common_steps.py", line 191, in step_cancellation_prompt_visible
+          assert RecurringPaymentsPage(context.page).is_cancellation_modal_displayed()
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+      AssertionError
+
+    And the user selects Confirm                                # None
+    Then a success message will be displayed                    # None
+
+  Scenario: Attempting to cancel a cancelled payment                          # features/F2_ManageRecurringPayments.feature:44
+    Given the user opens the SmartPay login page                              # steps/common_steps.py:11
+    And the user logs in with valid credentials                               # steps/common_steps.py:16
+    And a welcome message should be displayed                                 # steps/common_steps.py:72
+    And the user should be redirected to the dashboard                        # steps/common_steps.py:82
+    And the user clicks the hamburger menu                                    # steps/common_steps.py:87
+    And the user clicks the recurring payments nav link                       # steps/common_steps.py:92
+    When the user selects to cancel a recurring payment with status Cancelled # steps/common_steps.py:214
+    Then no cancellation modal appears                                        # steps/common_steps.py:224
+

@@ -1,0 +1,15 @@
+package com.saurabh.SmartPay_BackEnd.domain.entities.account;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Table(name = "chequing_accounts")
+@Getter
+@Setter
+public class CheckingAccount extends Account {
+    @Override
+    public AccountType getType() {
+        return AccountType.CHECKING;
+    }
+}

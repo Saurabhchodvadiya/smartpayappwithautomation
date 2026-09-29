@@ -1,0 +1,988 @@
+[
+{
+  "elements": [
+    {
+      "keyword": "Background",
+      "location": "features/F1_TestLogin.feature:3",
+      "name": "",
+      "steps": [
+        {
+          "keyword": "Given",
+          "location": "features/F1_TestLogin.feature:4",
+          "name": "the user opens the SmartPay login page",
+          "step_type": "given"
+        }
+      ],
+      "type": "background"
+    },
+    {
+      "keyword": "Scenario Outline",
+      "location": "features/F1_TestLogin.feature:14",
+      "name": "Login attempt with invalid credentials -- @1.1 ",
+      "status": "failed",
+      "steps": [
+        {
+          "keyword": "Given",
+          "location": "features/F1_TestLogin.feature:4",
+          "match": {
+            "arguments": [],
+            "location": "steps/common_steps.py:11"
+          },
+          "name": "the user opens the SmartPay login page",
+          "result": {
+            "duration": 1.6246910095214844,
+            "status": "passed"
+          },
+          "step_type": "given"
+        },
+        {
+          "keyword": "When",
+          "location": "features/F1_TestLogin.feature:7",
+          "match": {
+            "arguments": [
+              {
+                "name": "email",
+                "value": "testing@example.com"
+              },
+              {
+                "name": "password",
+                "value": "Test@1234"
+              }
+            ],
+            "location": "steps/common_steps.py:35"
+          },
+          "name": "the user enters an invalid \"testing@example.com\" or \"Test@1234\"",
+          "result": {
+            "duration": 0.22224831581115723,
+            "error_message": [
+              "Traceback (most recent call last):",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\behave\\model.py\", line 1329, in run",
+              "    match.run(runner.context)",
+              "    ~~~~~~~~~^^^^^^^^^^^^^^^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\behave\\matchers.py\", line 98, in run",
+              "    self.func(context, *args, **kwargs)",
+              "    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "  File \"steps\\common_steps.py\", line 39, in step_invalid_login",
+              "    login_page.enter_password(password)",
+              "    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^",
+              "  File \"D:\\smartpay\\smartpay\\qa-automation\\smartpay-ui-tests-cucumber-python\\pages\\login_page.py\", line 30, in enter_password",
+              "    self.password_field.fill(password)",
+              "    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\sync_api\\_generated.py\", line 15795, in fill",
+              "    self._sync(",
+              "    ~~~~~~~~~~^",
+              "        self._impl_obj.fill(",
+              "        ^^^^^^^^^^^^^^^^^^^^",
+              "            value=value, timeout=timeout, noWaitAfter=no_wait_after, force=force",
+              "            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "        )",
+              "        ^",
+              "    )",
+              "    ^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_sync_base.py\", line 115, in _sync",
+              "    return task.result()",
+              "           ~~~~~~~~~~~^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_locator.py\", line 208, in fill",
+              "    return await self._frame.fill(self._selector, strict=True, **params)",
+              "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_frame.py\", line 527, in fill",
+              "    await self._channel.send(\"fill\", locals_to_params(locals()))",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 61, in send",
+              "    return await self._connection.wrap_api_call(",
+              "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "    ...<2 lines>...",
+              "    )",
+              "    ^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 528, in wrap_api_call",
+              "    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None",
+              "playwright._impl._errors.Error: Locator.fill: Error: strict mode violation: get_by_label(\"password\") resolved to 2 elements:",
+              "    1) <input value=\"\" id=\"_r_2_\" type=\"password\" aria-invalid=\"false\" aria-label=\"password\" class=\"MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-dis1qg-MuiInputBase-input-MuiOutlinedInput-input\"/> aka get_by_label(\"password\", exact=True)",
+              "    2) <button tabindex=\"0\" type=\"button\" aria-pressed=\"false\" title=\"Show password\" aria-label=\"Show password\" class=\"MuiButtonBase-root MuiIconButton-root MuiIconButton-edgeEnd MuiIconButton-sizeMedium css-14k3ael-MuiButtonBase-root-MuiIconButton-root\">\u2026</button> aka get_by_label(\"Show password\")",
+              "",
+              "Call log:",
+              "  - waiting for get_by_label(\"password\")",
+              ""
+            ],
+            "status": "failed"
+          },
+          "step_type": "when"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F1_TestLogin.feature:8",
+          "name": "the user clicks the login button",
+          "step_type": "when"
+        },
+        {
+          "keyword": "Then",
+          "location": "features/F1_TestLogin.feature:9",
+          "name": "an error message should be displayed",
+          "step_type": "then"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F1_TestLogin.feature:10",
+          "name": "the user should remain on the login page",
+          "step_type": "then"
+        }
+      ],
+      "tags": [],
+      "type": "scenario"
+    },
+    {
+      "keyword": "Scenario Outline",
+      "location": "features/F1_TestLogin.feature:26",
+      "name": "Successful login with valid credentials -- @1.1 ",
+      "status": "failed",
+      "steps": [
+        {
+          "keyword": "Given",
+          "location": "features/F1_TestLogin.feature:4",
+          "match": {
+            "arguments": [],
+            "location": "steps/common_steps.py:11"
+          },
+          "name": "the user opens the SmartPay login page",
+          "result": {
+            "duration": 1.6700940132141113,
+            "status": "passed"
+          },
+          "step_type": "given"
+        },
+        {
+          "keyword": "When",
+          "location": "features/F1_TestLogin.feature:17",
+          "match": {
+            "arguments": [
+              {
+                "name": "email",
+                "value": "test@example.com"
+              },
+              {
+                "name": "password",
+                "value": "Test@1234"
+              }
+            ],
+            "location": "steps/common_steps.py:28"
+          },
+          "name": "the user enters a valid \"test@example.com\" and \"Test@1234\"",
+          "result": {
+            "duration": 0.20367813110351562,
+            "error_message": [
+              "Traceback (most recent call last):",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\behave\\model.py\", line 1329, in run",
+              "    match.run(runner.context)",
+              "    ~~~~~~~~~^^^^^^^^^^^^^^^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\behave\\matchers.py\", line 98, in run",
+              "    self.func(context, *args, **kwargs)",
+              "    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "  File \"steps\\common_steps.py\", line 32, in step_valid_login",
+              "    login_page.enter_password(password)",
+              "    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^",
+              "  File \"D:\\smartpay\\smartpay\\qa-automation\\smartpay-ui-tests-cucumber-python\\pages\\login_page.py\", line 30, in enter_password",
+              "    self.password_field.fill(password)",
+              "    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\sync_api\\_generated.py\", line 15795, in fill",
+              "    self._sync(",
+              "    ~~~~~~~~~~^",
+              "        self._impl_obj.fill(",
+              "        ^^^^^^^^^^^^^^^^^^^^",
+              "            value=value, timeout=timeout, noWaitAfter=no_wait_after, force=force",
+              "            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "        )",
+              "        ^",
+              "    )",
+              "    ^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_sync_base.py\", line 115, in _sync",
+              "    return task.result()",
+              "           ~~~~~~~~~~~^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_locator.py\", line 208, in fill",
+              "    return await self._frame.fill(self._selector, strict=True, **params)",
+              "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_frame.py\", line 527, in fill",
+              "    await self._channel.send(\"fill\", locals_to_params(locals()))",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 61, in send",
+              "    return await self._connection.wrap_api_call(",
+              "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "    ...<2 lines>...",
+              "    )",
+              "    ^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 528, in wrap_api_call",
+              "    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None",
+              "playwright._impl._errors.Error: Locator.fill: Error: strict mode violation: get_by_label(\"password\") resolved to 2 elements:",
+              "    1) <input value=\"\" id=\"_r_2_\" type=\"password\" aria-invalid=\"false\" aria-label=\"password\" class=\"MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-dis1qg-MuiInputBase-input-MuiOutlinedInput-input\"/> aka get_by_label(\"password\", exact=True)",
+              "    2) <button tabindex=\"0\" type=\"button\" aria-pressed=\"false\" title=\"Show password\" aria-label=\"Show password\" class=\"MuiButtonBase-root MuiIconButton-root MuiIconButton-edgeEnd MuiIconButton-sizeMedium css-14k3ael-MuiButtonBase-root-MuiIconButton-root\">\u2026</button> aka get_by_label(\"Show password\")",
+              "",
+              "Call log:",
+              "  - waiting for get_by_label(\"password\")",
+              ""
+            ],
+            "status": "failed"
+          },
+          "step_type": "when"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F1_TestLogin.feature:18",
+          "name": "the user clicks the login button",
+          "step_type": "when"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F1_TestLogin.feature:19",
+          "name": "the user verifies login attempt with otp for \"test@example.com\"",
+          "step_type": "when"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F1_TestLogin.feature:20",
+          "name": "the user clicks the verify code button",
+          "step_type": "when"
+        },
+        {
+          "keyword": "Then",
+          "location": "features/F1_TestLogin.feature:21",
+          "name": "a welcome message should be displayed",
+          "step_type": "then"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F1_TestLogin.feature:22",
+          "name": "the user should be redirected to the dashboard",
+          "step_type": "then"
+        }
+      ],
+      "tags": [],
+      "type": "scenario"
+    }
+  ],
+  "keyword": "Feature",
+  "location": "features/F1_TestLogin.feature:1",
+  "name": "Login functionality",
+  "status": "failed",
+  "tags": []
+},
+
+{
+  "elements": [
+    {
+      "keyword": "Background",
+      "location": "features/F2_ManageRecurringPayments.feature:3",
+      "name": "",
+      "steps": [
+        {
+          "keyword": "Given",
+          "location": "features/F2_ManageRecurringPayments.feature:4",
+          "name": "the user opens the SmartPay login page",
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:5",
+          "name": "the user logs in with valid credentials",
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:6",
+          "name": "a welcome message should be displayed",
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:7",
+          "name": "the user should be redirected to the dashboard",
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:8",
+          "name": "the user clicks the hamburger menu",
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:9",
+          "name": "the user clicks the recurring payments nav link",
+          "step_type": "given"
+        }
+      ],
+      "type": "background"
+    },
+    {
+      "keyword": "Scenario Outline",
+      "location": "features/F2_ManageRecurringPayments.feature:19",
+      "name": "View and manage recurring payments -- @1.1 ",
+      "status": "failed",
+      "steps": [
+        {
+          "keyword": "Given",
+          "location": "features/F2_ManageRecurringPayments.feature:4",
+          "match": {
+            "arguments": [],
+            "location": "steps/common_steps.py:11"
+          },
+          "name": "the user opens the SmartPay login page",
+          "result": {
+            "duration": 1.9097464084625244,
+            "status": "passed"
+          },
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:5",
+          "match": {
+            "arguments": [],
+            "location": "steps/common_steps.py:16"
+          },
+          "name": "the user logs in with valid credentials",
+          "result": {
+            "duration": 0.2033390998840332,
+            "error_message": [
+              "Traceback (most recent call last):",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\behave\\model.py\", line 1329, in run",
+              "    match.run(runner.context)",
+              "    ~~~~~~~~~^^^^^^^^^^^^^^^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\behave\\matchers.py\", line 98, in run",
+              "    self.func(context, *args, **kwargs)",
+              "    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "  File \"steps\\common_steps.py\", line 20, in step_user_logs_in_with_valid_credentials",
+              "    login_page.enter_password(\"Test@1234\")",
+              "    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^",
+              "  File \"D:\\smartpay\\smartpay\\qa-automation\\smartpay-ui-tests-cucumber-python\\pages\\login_page.py\", line 30, in enter_password",
+              "    self.password_field.fill(password)",
+              "    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\sync_api\\_generated.py\", line 15795, in fill",
+              "    self._sync(",
+              "    ~~~~~~~~~~^",
+              "        self._impl_obj.fill(",
+              "        ^^^^^^^^^^^^^^^^^^^^",
+              "            value=value, timeout=timeout, noWaitAfter=no_wait_after, force=force",
+              "            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "        )",
+              "        ^",
+              "    )",
+              "    ^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_sync_base.py\", line 115, in _sync",
+              "    return task.result()",
+              "           ~~~~~~~~~~~^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_locator.py\", line 208, in fill",
+              "    return await self._frame.fill(self._selector, strict=True, **params)",
+              "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_frame.py\", line 527, in fill",
+              "    await self._channel.send(\"fill\", locals_to_params(locals()))",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 61, in send",
+              "    return await self._connection.wrap_api_call(",
+              "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "    ...<2 lines>...",
+              "    )",
+              "    ^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 528, in wrap_api_call",
+              "    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None",
+              "playwright._impl._errors.Error: Locator.fill: Error: strict mode violation: get_by_label(\"password\") resolved to 2 elements:",
+              "    1) <input value=\"\" id=\"_r_2_\" type=\"password\" aria-invalid=\"false\" aria-label=\"password\" class=\"MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-dis1qg-MuiInputBase-input-MuiOutlinedInput-input\"/> aka get_by_label(\"password\", exact=True)",
+              "    2) <button tabindex=\"0\" type=\"button\" aria-pressed=\"false\" title=\"Show password\" aria-label=\"Show password\" class=\"MuiButtonBase-root MuiIconButton-root MuiIconButton-edgeEnd MuiIconButton-sizeMedium css-14k3ael-MuiButtonBase-root-MuiIconButton-root\">\u2026</button> aka get_by_label(\"Show password\")",
+              "",
+              "Call log:",
+              "  - waiting for get_by_label(\"password\")",
+              ""
+            ],
+            "status": "failed"
+          },
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:6",
+          "name": "a welcome message should be displayed",
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:7",
+          "name": "the user should be redirected to the dashboard",
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:8",
+          "name": "the user clicks the hamburger menu",
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:9",
+          "name": "the user clicks the recurring payments nav link",
+          "step_type": "given"
+        },
+        {
+          "keyword": "When",
+          "location": "features/F2_ManageRecurringPayments.feature:12",
+          "name": "the user clicks on the \"Subscriptions\" tab",
+          "step_type": "when"
+        },
+        {
+          "keyword": "Then",
+          "location": "features/F2_ManageRecurringPayments.feature:13",
+          "name": "the user sees recurring payments",
+          "step_type": "then"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:14",
+          "name": "the user should have the option to edit a recurring payment",
+          "step_type": "then"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:15",
+          "name": "the user has the option to cancel a recurring payment",
+          "step_type": "then"
+        }
+      ],
+      "tags": [],
+      "type": "scenario"
+    },
+    {
+      "keyword": "Scenario Outline",
+      "location": "features/F2_ManageRecurringPayments.feature:30",
+      "name": "Modify and save recurring payment -- @1.1 ",
+      "status": "failed",
+      "steps": [
+        {
+          "keyword": "Given",
+          "location": "features/F2_ManageRecurringPayments.feature:4",
+          "match": {
+            "arguments": [],
+            "location": "steps/common_steps.py:11"
+          },
+          "name": "the user opens the SmartPay login page",
+          "result": {
+            "duration": 1.9690515995025635,
+            "status": "passed"
+          },
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:5",
+          "match": {
+            "arguments": [],
+            "location": "steps/common_steps.py:16"
+          },
+          "name": "the user logs in with valid credentials",
+          "result": {
+            "duration": 0.28325581550598145,
+            "error_message": [
+              "Traceback (most recent call last):",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\behave\\model.py\", line 1329, in run",
+              "    match.run(runner.context)",
+              "    ~~~~~~~~~^^^^^^^^^^^^^^^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\behave\\matchers.py\", line 98, in run",
+              "    self.func(context, *args, **kwargs)",
+              "    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "  File \"steps\\common_steps.py\", line 20, in step_user_logs_in_with_valid_credentials",
+              "    login_page.enter_password(\"Test@1234\")",
+              "    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^",
+              "  File \"D:\\smartpay\\smartpay\\qa-automation\\smartpay-ui-tests-cucumber-python\\pages\\login_page.py\", line 30, in enter_password",
+              "    self.password_field.fill(password)",
+              "    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\sync_api\\_generated.py\", line 15795, in fill",
+              "    self._sync(",
+              "    ~~~~~~~~~~^",
+              "        self._impl_obj.fill(",
+              "        ^^^^^^^^^^^^^^^^^^^^",
+              "            value=value, timeout=timeout, noWaitAfter=no_wait_after, force=force",
+              "            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "        )",
+              "        ^",
+              "    )",
+              "    ^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_sync_base.py\", line 115, in _sync",
+              "    return task.result()",
+              "           ~~~~~~~~~~~^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_locator.py\", line 208, in fill",
+              "    return await self._frame.fill(self._selector, strict=True, **params)",
+              "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_frame.py\", line 527, in fill",
+              "    await self._channel.send(\"fill\", locals_to_params(locals()))",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 61, in send",
+              "    return await self._connection.wrap_api_call(",
+              "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "    ...<2 lines>...",
+              "    )",
+              "    ^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 528, in wrap_api_call",
+              "    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None",
+              "playwright._impl._errors.Error: Locator.fill: Error: strict mode violation: get_by_label(\"password\") resolved to 2 elements:",
+              "    1) <input value=\"\" id=\"_r_2_\" type=\"password\" aria-invalid=\"false\" aria-label=\"password\" class=\"MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-dis1qg-MuiInputBase-input-MuiOutlinedInput-input\"/> aka get_by_label(\"password\", exact=True)",
+              "    2) <button tabindex=\"0\" type=\"button\" aria-pressed=\"false\" title=\"Show password\" aria-label=\"Show password\" class=\"MuiButtonBase-root MuiIconButton-root MuiIconButton-edgeEnd MuiIconButton-sizeMedium css-14k3ael-MuiButtonBase-root-MuiIconButton-root\">\u2026</button> aka get_by_label(\"Show password\")",
+              "",
+              "Call log:",
+              "  - waiting for get_by_label(\"password\")",
+              ""
+            ],
+            "status": "failed"
+          },
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:6",
+          "name": "a welcome message should be displayed",
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:7",
+          "name": "the user should be redirected to the dashboard",
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:8",
+          "name": "the user clicks the hamburger menu",
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:9",
+          "name": "the user clicks the recurring payments nav link",
+          "step_type": "given"
+        },
+        {
+          "keyword": "When",
+          "location": "features/F2_ManageRecurringPayments.feature:22",
+          "name": "the user edits a recurring payment",
+          "step_type": "when"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:23",
+          "name": "the edit pop-up appears",
+          "step_type": "when"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:24",
+          "name": "the user modifies the \"Amount\" to \"30.00\"",
+          "step_type": "when"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:25",
+          "name": "the user selects Save and Continue",
+          "step_type": "when"
+        },
+        {
+          "keyword": "Then",
+          "location": "features/F2_ManageRecurringPayments.feature:26",
+          "name": "a success message is displayed",
+          "step_type": "then"
+        }
+      ],
+      "tags": [],
+      "type": "scenario"
+    },
+    {
+      "keyword": "Scenario",
+      "location": "features/F2_ManageRecurringPayments.feature:32",
+      "name": "Cancel editing or make no changes",
+      "status": "failed",
+      "steps": [
+        {
+          "keyword": "Given",
+          "location": "features/F2_ManageRecurringPayments.feature:4",
+          "match": {
+            "arguments": [],
+            "location": "steps/common_steps.py:11"
+          },
+          "name": "the user opens the SmartPay login page",
+          "result": {
+            "duration": 1.6736316680908203,
+            "status": "passed"
+          },
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:5",
+          "match": {
+            "arguments": [],
+            "location": "steps/common_steps.py:16"
+          },
+          "name": "the user logs in with valid credentials",
+          "result": {
+            "duration": 0.22359991073608398,
+            "error_message": [
+              "Traceback (most recent call last):",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\behave\\model.py\", line 1329, in run",
+              "    match.run(runner.context)",
+              "    ~~~~~~~~~^^^^^^^^^^^^^^^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\behave\\matchers.py\", line 98, in run",
+              "    self.func(context, *args, **kwargs)",
+              "    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "  File \"steps\\common_steps.py\", line 20, in step_user_logs_in_with_valid_credentials",
+              "    login_page.enter_password(\"Test@1234\")",
+              "    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^",
+              "  File \"D:\\smartpay\\smartpay\\qa-automation\\smartpay-ui-tests-cucumber-python\\pages\\login_page.py\", line 30, in enter_password",
+              "    self.password_field.fill(password)",
+              "    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\sync_api\\_generated.py\", line 15795, in fill",
+              "    self._sync(",
+              "    ~~~~~~~~~~^",
+              "        self._impl_obj.fill(",
+              "        ^^^^^^^^^^^^^^^^^^^^",
+              "            value=value, timeout=timeout, noWaitAfter=no_wait_after, force=force",
+              "            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "        )",
+              "        ^",
+              "    )",
+              "    ^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_sync_base.py\", line 115, in _sync",
+              "    return task.result()",
+              "           ~~~~~~~~~~~^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_locator.py\", line 208, in fill",
+              "    return await self._frame.fill(self._selector, strict=True, **params)",
+              "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_frame.py\", line 527, in fill",
+              "    await self._channel.send(\"fill\", locals_to_params(locals()))",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 61, in send",
+              "    return await self._connection.wrap_api_call(",
+              "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "    ...<2 lines>...",
+              "    )",
+              "    ^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 528, in wrap_api_call",
+              "    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None",
+              "playwright._impl._errors.Error: Locator.fill: Error: strict mode violation: get_by_label(\"password\") resolved to 2 elements:",
+              "    1) <input value=\"\" id=\"_r_2_\" type=\"password\" aria-invalid=\"false\" aria-label=\"password\" class=\"MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-dis1qg-MuiInputBase-input-MuiOutlinedInput-input\"/> aka get_by_label(\"password\", exact=True)",
+              "    2) <button tabindex=\"0\" type=\"button\" aria-pressed=\"false\" title=\"Show password\" aria-label=\"Show password\" class=\"MuiButtonBase-root MuiIconButton-root MuiIconButton-edgeEnd MuiIconButton-sizeMedium css-14k3ael-MuiButtonBase-root-MuiIconButton-root\">\u2026</button> aka get_by_label(\"Show password\")",
+              "",
+              "Call log:",
+              "  - waiting for get_by_label(\"password\")",
+              ""
+            ],
+            "status": "failed"
+          },
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:6",
+          "name": "a welcome message should be displayed",
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:7",
+          "name": "the user should be redirected to the dashboard",
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:8",
+          "name": "the user clicks the hamburger menu",
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:9",
+          "name": "the user clicks the recurring payments nav link",
+          "step_type": "given"
+        },
+        {
+          "keyword": "When",
+          "location": "features/F2_ManageRecurringPayments.feature:33",
+          "name": "the user edits a recurring payment",
+          "step_type": "when"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:34",
+          "name": "the edit pop-up appears",
+          "step_type": "when"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:35",
+          "name": "the user selects Cancel in the edit dialog",
+          "step_type": "when"
+        },
+        {
+          "keyword": "Then",
+          "location": "features/F2_ManageRecurringPayments.feature:36",
+          "name": "no updates are saved",
+          "step_type": "then"
+        }
+      ],
+      "tags": [],
+      "type": "scenario"
+    },
+    {
+      "keyword": "Scenario",
+      "location": "features/F2_ManageRecurringPayments.feature:38",
+      "name": "Cancelling an active recurring payment",
+      "status": "failed",
+      "steps": [
+        {
+          "keyword": "Given",
+          "location": "features/F2_ManageRecurringPayments.feature:4",
+          "match": {
+            "arguments": [],
+            "location": "steps/common_steps.py:11"
+          },
+          "name": "the user opens the SmartPay login page",
+          "result": {
+            "duration": 1.7587928771972656,
+            "status": "passed"
+          },
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:5",
+          "match": {
+            "arguments": [],
+            "location": "steps/common_steps.py:16"
+          },
+          "name": "the user logs in with valid credentials",
+          "result": {
+            "duration": 0.25423741340637207,
+            "error_message": [
+              "Traceback (most recent call last):",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\behave\\model.py\", line 1329, in run",
+              "    match.run(runner.context)",
+              "    ~~~~~~~~~^^^^^^^^^^^^^^^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\behave\\matchers.py\", line 98, in run",
+              "    self.func(context, *args, **kwargs)",
+              "    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "  File \"steps\\common_steps.py\", line 20, in step_user_logs_in_with_valid_credentials",
+              "    login_page.enter_password(\"Test@1234\")",
+              "    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^",
+              "  File \"D:\\smartpay\\smartpay\\qa-automation\\smartpay-ui-tests-cucumber-python\\pages\\login_page.py\", line 30, in enter_password",
+              "    self.password_field.fill(password)",
+              "    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\sync_api\\_generated.py\", line 15795, in fill",
+              "    self._sync(",
+              "    ~~~~~~~~~~^",
+              "        self._impl_obj.fill(",
+              "        ^^^^^^^^^^^^^^^^^^^^",
+              "            value=value, timeout=timeout, noWaitAfter=no_wait_after, force=force",
+              "            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "        )",
+              "        ^",
+              "    )",
+              "    ^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_sync_base.py\", line 115, in _sync",
+              "    return task.result()",
+              "           ~~~~~~~~~~~^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_locator.py\", line 208, in fill",
+              "    return await self._frame.fill(self._selector, strict=True, **params)",
+              "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_frame.py\", line 527, in fill",
+              "    await self._channel.send(\"fill\", locals_to_params(locals()))",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 61, in send",
+              "    return await self._connection.wrap_api_call(",
+              "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "    ...<2 lines>...",
+              "    )",
+              "    ^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 528, in wrap_api_call",
+              "    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None",
+              "playwright._impl._errors.Error: Locator.fill: Error: strict mode violation: get_by_label(\"password\") resolved to 2 elements:",
+              "    1) <input value=\"\" id=\"_r_2_\" type=\"password\" aria-invalid=\"false\" aria-label=\"password\" class=\"MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-dis1qg-MuiInputBase-input-MuiOutlinedInput-input\"/> aka get_by_label(\"password\", exact=True)",
+              "    2) <button tabindex=\"0\" type=\"button\" aria-pressed=\"false\" title=\"Show password\" aria-label=\"Show password\" class=\"MuiButtonBase-root MuiIconButton-root MuiIconButton-edgeEnd MuiIconButton-sizeMedium css-14k3ael-MuiButtonBase-root-MuiIconButton-root\">\u2026</button> aka get_by_label(\"Show password\")",
+              "",
+              "Call log:",
+              "  - waiting for get_by_label(\"password\")",
+              ""
+            ],
+            "status": "failed"
+          },
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:6",
+          "name": "a welcome message should be displayed",
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:7",
+          "name": "the user should be redirected to the dashboard",
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:8",
+          "name": "the user clicks the hamburger menu",
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:9",
+          "name": "the user clicks the recurring payments nav link",
+          "step_type": "given"
+        },
+        {
+          "keyword": "When",
+          "location": "features/F2_ManageRecurringPayments.feature:39",
+          "name": "the user selects to cancel an active recurring payment",
+          "step_type": "when"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:40",
+          "name": "a cancellation prompt appears to confirm",
+          "step_type": "when"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:41",
+          "name": "the user selects Confirm",
+          "step_type": "when"
+        },
+        {
+          "keyword": "Then",
+          "location": "features/F2_ManageRecurringPayments.feature:42",
+          "name": "a success message will be displayed",
+          "step_type": "then"
+        }
+      ],
+      "tags": [],
+      "type": "scenario"
+    },
+    {
+      "keyword": "Scenario",
+      "location": "features/F2_ManageRecurringPayments.feature:44",
+      "name": "Attempting to cancel a cancelled payment",
+      "status": "failed",
+      "steps": [
+        {
+          "keyword": "Given",
+          "location": "features/F2_ManageRecurringPayments.feature:4",
+          "match": {
+            "arguments": [],
+            "location": "steps/common_steps.py:11"
+          },
+          "name": "the user opens the SmartPay login page",
+          "result": {
+            "duration": 2.0837647914886475,
+            "status": "passed"
+          },
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:5",
+          "match": {
+            "arguments": [],
+            "location": "steps/common_steps.py:16"
+          },
+          "name": "the user logs in with valid credentials",
+          "result": {
+            "duration": 0.21011877059936523,
+            "error_message": [
+              "Traceback (most recent call last):",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\behave\\model.py\", line 1329, in run",
+              "    match.run(runner.context)",
+              "    ~~~~~~~~~^^^^^^^^^^^^^^^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\behave\\matchers.py\", line 98, in run",
+              "    self.func(context, *args, **kwargs)",
+              "    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "  File \"steps\\common_steps.py\", line 20, in step_user_logs_in_with_valid_credentials",
+              "    login_page.enter_password(\"Test@1234\")",
+              "    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^",
+              "  File \"D:\\smartpay\\smartpay\\qa-automation\\smartpay-ui-tests-cucumber-python\\pages\\login_page.py\", line 30, in enter_password",
+              "    self.password_field.fill(password)",
+              "    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\sync_api\\_generated.py\", line 15795, in fill",
+              "    self._sync(",
+              "    ~~~~~~~~~~^",
+              "        self._impl_obj.fill(",
+              "        ^^^^^^^^^^^^^^^^^^^^",
+              "            value=value, timeout=timeout, noWaitAfter=no_wait_after, force=force",
+              "            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "        )",
+              "        ^",
+              "    )",
+              "    ^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_sync_base.py\", line 115, in _sync",
+              "    return task.result()",
+              "           ~~~~~~~~~~~^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_locator.py\", line 208, in fill",
+              "    return await self._frame.fill(self._selector, strict=True, **params)",
+              "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_frame.py\", line 527, in fill",
+              "    await self._channel.send(\"fill\", locals_to_params(locals()))",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 61, in send",
+              "    return await self._connection.wrap_api_call(",
+              "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "    ...<2 lines>...",
+              "    )",
+              "    ^",
+              "  File \"C:\\Users\\Saurabh\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 528, in wrap_api_call",
+              "    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None",
+              "playwright._impl._errors.Error: Locator.fill: Error: strict mode violation: get_by_label(\"password\") resolved to 2 elements:",
+              "    1) <input value=\"\" id=\"_r_2_\" type=\"password\" aria-invalid=\"false\" aria-label=\"password\" class=\"MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-dis1qg-MuiInputBase-input-MuiOutlinedInput-input\"/> aka get_by_label(\"password\", exact=True)",
+              "    2) <button tabindex=\"0\" type=\"button\" aria-pressed=\"false\" title=\"Show password\" aria-label=\"Show password\" class=\"MuiButtonBase-root MuiIconButton-root MuiIconButton-edgeEnd MuiIconButton-sizeMedium css-14k3ael-MuiButtonBase-root-MuiIconButton-root\">\u2026</button> aka get_by_label(\"Show password\")",
+              "",
+              "Call log:",
+              "  - waiting for get_by_label(\"password\")",
+              ""
+            ],
+            "status": "failed"
+          },
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:6",
+          "name": "a welcome message should be displayed",
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:7",
+          "name": "the user should be redirected to the dashboard",
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:8",
+          "name": "the user clicks the hamburger menu",
+          "step_type": "given"
+        },
+        {
+          "keyword": "And",
+          "location": "features/F2_ManageRecurringPayments.feature:9",
+          "name": "the user clicks the recurring payments nav link",
+          "step_type": "given"
+        },
+        {
+          "keyword": "When",
+          "location": "features/F2_ManageRecurringPayments.feature:45",
+          "name": "the user selects to cancel a recurring payment with status Cancelled",
+          "step_type": "when"
+        },
+        {
+          "keyword": "Then",
+          "location": "features/F2_ManageRecurringPayments.feature:46",
+          "name": "no cancellation modal appears",
+          "step_type": "then"
+        }
+      ],
+      "tags": [],
+      "type": "scenario"
+    }
+  ],
+  "keyword": "Feature",
+  "location": "features/F2_ManageRecurringPayments.feature:1",
+  "name": "Manage recurring payments",
+  "status": "failed",
+  "tags": []
+}
+]

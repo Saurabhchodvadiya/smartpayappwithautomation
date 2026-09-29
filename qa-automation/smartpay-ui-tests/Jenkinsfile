@@ -1,0 +1,58 @@
+pipeline {
+    agent any
+
+    triggers {
+        gitlab(
+            triggerOnMergeRequest: true,
+            triggerOnPush: true,
+            branchFilterType: 'NameBasedFilter',
+            includeBranchesSpec: 'qa'
+        )
+    }
+
+    stages {
+        stage('Run Selenium Tests') {
+            agent {
+                docker {
+                    image 'maven:3.9.6-eclipse-temurin-21-jammy'
+                    args '-v /var/run/docker.sock:/var/run/docker.sock'
+                }
+            }
+            steps {
+                script {
+                    sh 'git config --global http.sslVerify false'
+
+                    sh '''
+                        echo 'Acquire::https::Verify-Peer "false";' > /etc/apt/apt.conf.d/99verify-peer
+                        apt-get update && apt-get install -y ca-certificates curl gnupg wget
+
+                        ARCH=$(dpkg --print-architecture)
+                        if [ "$ARCH" = "arm64" ]; then
+                            apt-get install -y chromium-browser chromium-chromedriver
+                            ln -sf /usr/bin/chromium-browser /usr/bin/google-chrome
+                        else
+                            mkdir -p /etc/apt/keyrings
+                            curl -fsSL --insecure https://google.com | gpg --dearmor -o /etc/apt/keyrings/google.gpg
+                            echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/google.gpg] http://google.com stable main" > /etc/apt/sources.list.d/google.list
+                            apt-get update && apt-get install -y google-chrome-stable
+                        fi
+                    '''
+                }
+                sh 'mvn -f qa-automation/smartpay-ui-tests/pom.xml clean test'
+            }
+        }
+    }
+
+    post {
+        always {
+            // Keep your standard JUnit capture active
+            junit '**/target/surefire-reports/*.xml'
+
+            // Build the advanced, custom Cucumber HTML Dashboard
+            cucumber buildStatus: 'FAILURE',
+                     fileIncludePattern: '**/cucumber.json',
+                     jsonReportDirectory: 'qa-automation/smartpay-ui-tests/reports',
+                     sortingMethod: 'ALPHABETICAL'
+        }
+    }
+}

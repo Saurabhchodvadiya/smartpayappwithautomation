@@ -1,0 +1,152 @@
+package com.saurabh.SmartPay_BackEnd.integrationTests;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import com.saurabh.SmartPay_BackEnd.domain.entities.auth.Role;
+import com.saurabh.SmartPay_BackEnd.domain.entities.user.User;
+import com.saurabh.SmartPay_BackEnd.integrationTests.integrationHelpers.IntegrationTestHelper;
+import com.saurabh.SmartPay_BackEnd.repositories.user.UserRepository;
+import com.saurabh.SmartPay_BackEnd.security.JwtSessionService;
+import com.saurabh.SmartPay_BackEnd.services.auth.SessionService;
+
+import jakarta.transaction.Transactional;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.http.MediaType;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.test.web.servlet.MockMvc;
+
+@SpringBootTest(classes = com.saurabh.SmartPay_BackEnd.SmartPayBackEndApplication.class)
+@AutoConfigureMockMvc
+@ActiveProfiles("test")
+@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
+public class AuthSessionIntegrationTest {
+	@Autowired
+	MockMvc mockMvc;
+
+	@Autowired
+	private JwtSessionService jwtSessionService;
+
+	@Autowired
+	private SessionService sessionService;
+
+	@Autowired
+	private UserRepository userRepo;
+
+	@Autowired
+	private PasswordEncoder passwordEncoder;
+
+	@Autowired
+	private IntegrationTestHelper helper;
+
+	private User testUser;
+
+	@BeforeEach
+	void setup() {
+
+		helper.clearDB();
+
+		testUser = User.builder()
+				.firstName("Test")
+				.lastName("User")
+				.email("test@test.com")
+				.password(passwordEncoder.encode("password123"))
+				.emailVerified(true)
+				.role(Role.USER)
+				.failedLoginAttempts(0)
+				.build();
+		testUser = userRepo.save(testUser);
+	}
+
+	@Test
+	void loginAuthShouldSucceed_andReturnBodyWith_otpSentTrue_whenVerfiedUserLogsIn() throws Exception {
+		mockMvc.perform(post("/api/v1/auth/login")
+				.contentType(MediaType.APPLICATION_JSON)
+				.content("""
+						{
+							"email" : "test@test.com",
+							"password" : "password123"
+						}
+						"""))
+				.andExpect(status().isAccepted())
+				.andExpect(jsonPath("$.otpSent").value(true));
+	}
+
+	@Test
+	void loginAuthShouldFail_onIncorrectCredentials() throws Exception {
+		mockMvc.perform(post("/api/v1/auth/login")
+				.contentType(MediaType.APPLICATION_JSON)
+				.content("""
+						{
+							"email" : "wrong@email.net",
+							"password" : "wrong_password"
+						}
+						"""))
+				.andExpect(status().isUnauthorized());
+	}
+
+	@Test
+	void loginAuthShouldFail_whenUsingUnverifiedEmailAddress() throws Exception {
+		User unverifiedUser = User.builder()
+				.firstName("Unverified")
+				.lastName("User")
+				.email("unverified@test.com")
+				.password(passwordEncoder.encode("password456"))
+				.emailVerified(false)
+				.role(Role.USER)
+				.failedLoginAttempts(0)
+				.build();
+		userRepo.save(unverifiedUser);
+
+		mockMvc.perform(post("/api/v1/auth/login")
+				.contentType(MediaType.APPLICATION_JSON)
+				.content("""
+						{
+							"email" : "unverified@test.com",
+							"password" : "password456"
+						}
+						"""))
+				.andExpect(status().isForbidden());
+	}
+
+	@Test
+	void refreshShouldSucceed_whenValidSessionIsRefreshed() throws Exception {
+		String accessToken = jwtSessionService.createAccessToken(testUser);
+		String refreshToken = jwtSessionService.createRefreshToken(testUser);
+		sessionService.generateNewSession(testUser, refreshToken);
+
+		mockMvc.perform(post("/api/v1/auth/refresh")
+				.header("Authorization", "Bearer " + refreshToken))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.refreshToken").exists())
+				.andExpect(jsonPath("$.accessToken").exists());
+		sessionService.deleteAllUserSessions(testUser);
+	}
+
+	@Test
+	void refreshAuthShouldFail_whenNoAuthHeaderProvided() throws Exception {
+		mockMvc.perform(post("/api/v1/auth/refresh"))
+				.andExpect(status().isUnauthorized());
+	}
+
+	@Test
+	void refreshAuthShouldFail_whenEmptyBearerTokenProvided() throws Exception {
+		mockMvc.perform(post("/api/v1/auth/refresh")
+				.header("Authorization", "Bearer "))
+				.andExpect(status().isUnauthorized());
+	}
+
+	@Test
+	void refreshAuthShouldFail_whenInvalidBearerTokenProvided() throws Exception {
+		mockMvc.perform(post("/api/v1/auth/refresh")
+				.header("Authorization", "Bearer 1234567890"))
+				.andExpect(status().isUnauthorized());
+	}
+}

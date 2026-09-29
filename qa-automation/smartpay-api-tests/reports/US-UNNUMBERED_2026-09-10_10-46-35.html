@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>US-UNNUMBERED_2026-09-10_10-46-35 - SmartPay QA Report</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#667085; --line:#e4e7ec; --bg:#f6f8fb; --card:#fff; --good:#087443; --bad:#b42318; --warn:#b54708; }
+    * { box-sizing:border-box; } body { margin:0; font:15px/1.5 Inter,Segoe UI,Arial,sans-serif; color:var(--ink); background:var(--bg); }
+    main { max-width:1180px; margin:0 auto; padding:32px 20px 56px; } header { background:#101828; color:#fff; border-radius:16px; padding:28px 30px; margin-bottom:20px; }
+    h1,h2,h3 { margin:0 0 10px; } h1 { font-size:28px; } h2 { font-size:20px; margin-top:28px; } h3 { font-size:16px; }
+    .sub { color:#d0d5dd; margin:4px 0 0; } .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+    .card, section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; box-shadow:0 2px 8px #1018280d; }
+    .metric { font-size:28px; font-weight:700; } .label { color:var(--muted); font-size:13px; } .pass { color:var(--good); } .fail { color:var(--bad); } .warn { color:var(--warn); }
+    .charts { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+    .chart { display:flex; align-items:center; gap:18px; } .donut { width:132px; height:132px; border-radius:50%; position:relative; flex:none; }
+    .donut:after { content:""; position:absolute; inset:25px; background:#fff; border-radius:50%; }
+    .legend { margin:0; padding:0; list-style:none; } .legend li { margin:5px 0; } .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:7px; }
+    .comparison { border-left:4px solid #98a2b3; background:#f9fafb; } .comparison strong { display:block; margin-bottom:4px; }
+    table { width:100%; border-collapse:collapse; margin-top:10px; } th,td { text-align:left; padding:11px 10px; border-bottom:1px solid var(--line); vertical-align:top; } th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+    code { background:#f2f4f7; padding:2px 5px; border-radius:4px; } ul { margin:8px 0 0 20px; } .pill { display:inline-block; border-radius:999px; padding:2px 9px; font-size:12px; font-weight:700; background:#ecfdf3; color:var(--good); } .pill.fail { background:#fef3f2; color:var(--bad); }
+    .notice { border-left:4px solid var(--warn); background:#fffaeb; padding:12px 14px; margin-top:12px; } footer { color:var(--muted); margin-top:22px; font-size:13px; }
+    @media (max-width:650px) { main { padding:18px 12px 40px; } header { padding:22px; } h1 { font-size:23px; } th:nth-child(3),td:nth-child(3) { display:none; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>US-UNNUMBERED_2026-09-10_10-46-35</h1>
+    <p class="sub">Wallet-to-wallet money transfer</p>
+    <p class="sub"><strong>SmartPay QA Execution Report</strong> &middot; Generated: September 10, 2026 at 10:46:35 AM &middot; Report-only mode</p>
+    <p class="sub">Story number was not provided; <code>UNNUMBERED</code> is used explicitly.</p>
+  </header>
+
+  <div class="grid">
+    <div class="card"><div class="label">Overall status</div><div class="metric warn">PARTIALLY PASSED</div></div>
+    <div class="card"><div class="label">Service tests</div><div class="metric pass">16/16</div></div>
+    <div class="card"><div class="label">Controller tests</div><div class="metric warn">14/15</div></div>
+    <div class="card"><div class="label">API scenarios</div><div class="metric warn">16/18</div></div>
+  </div>
+
+  <h2>Visual summary</h2>
+  <div class="charts">
+    <section class="chart">
+      <div class="donut" style="background:conic-gradient(#12b76a 0deg 288deg,#f04438 288deg 360deg);"></div>
+      <div><h3>Test status distribution</h3>
+        <ul class="legend">
+          <li><span class="dot" style="background:#12b76a"></span>Passed: 46</li>
+          <li><span class="dot" style="background:#f04438"></span>Failed: 3</li>
+          <li><span class="dot" style="background:#98a2b3"></span>Blocked/skipped: 0</li>
+        </ul>
+      </div>
+    </section>
+    <section class="chart">
+      <div class="donut" style="background:conic-gradient(#f04438 0deg 180deg,#f79009 180deg 360deg);"></div>
+      <div><h3>Failure reason breakdown</h3>
+        <ul class="legend">
+          <li><span class="dot" style="background:#f04438"></span>Server error: 1</li>
+          <li><span class="dot" style="background:#f79009"></span>Validation mismatch: 2</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <h2>Comparison with previous report</h2>
+  <section class="comparison">
+    <strong>No previous report available for comparison.</strong>
+    This execution output did not include a prior report under
+    <code>reports/history/</code>, so new, resolved, recurring, and removed-test
+    counts cannot be calculated without inventing a baseline.
+  </section>
+
+  <h2>Detailed test-case evidence</h2>
+  <section>
+    <p>The supplied execution output contained suite-level totals and failure summaries,
+      but not one record per test case. Therefore endpoint inputs, expected and actual
+      bodies, headers, response times, and timestamps are not available for every test
+      in this report.</p>
+    <p><strong>Not available in execution output:</strong> individual test IDs and
+      names, request/response payloads, headers, response timing, execution duration,
+      response sizes, and per-test evidence paths.</p>
+    <p>These fields are now required by the Report Aggregator for future reports and
+      will be rendered as expandable per-test details without inventing missing data.</p>
+  </section>
+
+  <h2>Acceptance criteria</h2>
+  <section>
+    <table>
+      <thead><tr><th>Criterion</th><th>Status</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>Valid transfer with and without memo returns 200</td><td><span class="pill">PASS</span></td><td>Valid transfer scenarios passed.</td></tr>
+        <tr><td>Positive amount, precision, maximum, and invalid amount handling</td><td><span class="pill">PASS</span></td><td>Service and API validation coverage passed for covered cases.</td></tr>
+        <tr><td>Optional memo; invalid characters and length over 100 rejected</td><td><span class="pill">PASS</span></td><td>Memo validation scenarios passed.</td></tr>
+        <tr><td>Nonexistent recipient returns 404</td><td><span class="pill">PASS</span></td><td>Unknown-recipient coverage passed.</td></tr>
+        <tr><td>Malformed recipient IDs are rejected consistently</td><td><span class="pill fail">FAIL</span></td><td>String ID returned 422 instead of 400; decimal ID 1.5 returned 200.</td></tr>
+        <tr><td>Path user ID must match authenticated user</td><td><span class="pill">PASS</span></td><td>Authorization coverage passed with 403.</td></tr>
+        <tr><td>Configured transfer limits return 422</td><td><span class="pill">PASS</span></td><td>Per-transaction and daily limit/reset tests passed.</td></tr>
+        <tr><td>Authentication is required</td><td><span class="pill fail">FAIL</span></td><td>Unauthenticated request returned 500 instead of 401.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <h2>Failures</h2>
+  <section>
+    <div class="notice"><strong>Authentication error handling:</strong> an unauthenticated transfer reaches an unhandled server-error path and returns 500 instead of 401. Location: <code>WalletTransferController.java:151</code>.</div>
+    <div class="notice"><strong>Recipient-ID parsing:</strong> malformed IDs do not have one consistent validation path. The API returned 422 for <code>not-a-number</code> and accepted <code>1.5</code> with 200. Evidence: <code>money-transfer.feature:63-74</code>.</div>
+  </section>
+
+  <h2>Coverage notes</h2>
+  <section>
+    <ul>
+      <li>Memo persistence was not explicitly asserted in the approved execution output.</li>
+      <li>Failure baseline classification could not be determined because no prior report baseline was supplied.</li>
+      <li>No credentials, tokens, or secrets are included in this report.</li>
+    </ul>
+  </section>
+
+  <h2>Recommended actions</h2>
+  <section>
+    <ol>
+      <li>Map missing or invalid authentication to HTTP 401 before transfer processing.</li>
+      <li>Enforce integer recipient IDs and return HTTP 400 for malformed values.</li>
+      <li>Add explicit memo-persistence assertions for memo-present and memo-absent transfers.</li>
+      <li>Run a baseline comparison after the fixes to classify recurring versus new defects.</li>
+    </ol>
+  </section>
+  <footer>Standalone report: CSS is embedded and no external resources are required.</footer>
+</main>
+</body>
+</html>

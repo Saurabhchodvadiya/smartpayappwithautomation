@@ -1,0 +1,40 @@
+package com.saurabh.SmartPay_BackEnd.services.account;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.jspecify.annotations.Nullable;
+import org.springframework.stereotype.Service;
+
+import com.saurabh.SmartPay_BackEnd.domain.dtos.account.AccountDTO;
+import com.saurabh.SmartPay_BackEnd.domain.dtos.account.AccountFilterParamDTO;
+import com.saurabh.SmartPay_BackEnd.domain.entities.account.Account;
+import com.saurabh.SmartPay_BackEnd.domain.entities.account.AccountType;
+import com.saurabh.SmartPay_BackEnd.exception.account.AccountNotFoundException;
+import com.saurabh.SmartPay_BackEnd.exception.user.UserNotFoundException;
+
+@Service
+public interface AccountService {
+
+    Account createAccountForUser(Account account, long id) throws UserNotFoundException;
+
+    Account addAccount(Account account)throws UserNotFoundException;
+
+    Optional<Account> matchAccountDigest(String maskedAccount);
+
+    void setAccountStatus(Account account, boolean status) throws AccountNotFoundException;
+
+    List<AccountDTO> getAccounts(Long userId, AccountFilterParamDTO filter) throws UserNotFoundException;
+
+    List<AccountDTO> getAllAccounts();
+
+    AccountDTO getAccountById(Long accountId) throws AccountNotFoundException;
+
+    Account updateUserAccount(Long id, Account account) throws AccountNotFoundException;
+
+    Account updateAccountUsers(Long accountId, List<Long> userIds) throws AccountNotFoundException, UserNotFoundException;
+
+    void deleteAccount(Long id);
+
+    List<AccountDTO> getInUseAccounts(Long userId);
+}

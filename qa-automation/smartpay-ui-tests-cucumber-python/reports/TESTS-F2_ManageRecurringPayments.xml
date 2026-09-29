@@ -1,0 +1,350 @@
+<testsuite name="F2_ManageRecurringPayments.Manage recurring payments" tests="5" errors="5" failures="0" skipped="0" time="10.569538" timestamp="2026-09-29T18:54:31.692166" hostname="MSI"><testcase classname="F2_ManageRecurringPayments.Manage recurring payments" name="View and manage recurring payments -- @1.1 " status="failed" time="2.113086"><error type="Error" message="Locator.fill: Error: strict mode violation: get_by_label(&quot;password&quot;) resolved to 2 elements:&#10;    1) &lt;input value=&quot;&quot; id=&quot;_r_2_&quot; type=&quot;password&quot; aria-invalid=&quot;false&quot; aria-label=&quot;password&quot; class=&quot;MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-dis1qg-MuiInputBase-input-MuiOutlinedInput-input&quot;/&gt; aka get_by_label(&quot;password&quot;, exact=True)&#10;    2) &lt;button tabindex=&quot;0&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot; title=&quot;Show password&quot; aria-label=&quot;Show password&quot; class=&quot;MuiButtonBase-root MuiIconButton-root MuiIconButton-edgeEnd MuiIconButton-sizeMedium css-14k3ael-MuiButtonBase-root-MuiIconButton-root&quot;&gt;…&lt;/button&gt; aka get_by_label(&quot;Show password&quot;)&#10;&#10;Call log:&#10;  - waiting for get_by_label(&quot;password&quot;)&#10;">
+<![CDATA[
+Failing step: And the user logs in with valid credentials ... failed in 0.203s
+Location: features/F2_ManageRecurringPayments.feature:5
+Traceback (most recent call last):
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\behave\model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\behave\matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "steps\common_steps.py", line 20, in step_user_logs_in_with_valid_credentials
+    login_page.enter_password("Test@1234")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\smartpay\smartpay\qa-automation\smartpay-ui-tests-cucumber-python\pages\login_page.py", line 30, in enter_password
+    self.password_field.fill(password)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\sync_api\_generated.py", line 15795, in fill
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.fill(
+        ^^^^^^^^^^^^^^^^^^^^
+            value=value, timeout=timeout, noWaitAfter=no_wait_after, force=force
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_locator.py", line 208, in fill
+    return await self._frame.fill(self._selector, strict=True, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_frame.py", line 527, in fill
+    await self._channel.send("fill", locals_to_params(locals()))
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+    )
+    ^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Locator.fill: Error: strict mode violation: get_by_label("password") resolved to 2 elements:
+    1) <input value="" id="_r_2_" type="password" aria-invalid="false" aria-label="password" class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-dis1qg-MuiInputBase-input-MuiOutlinedInput-input"/> aka get_by_label("password", exact=True)
+    2) <button tabindex="0" type="button" aria-pressed="false" title="Show password" aria-label="Show password" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-edgeEnd MuiIconButton-sizeMedium css-14k3ael-MuiButtonBase-root-MuiIconButton-root">…</button> aka get_by_label("Show password")
+
+Call log:
+  - waiting for get_by_label("password")
+
+]]>
+</error><system-out>
+<![CDATA[
+@scenario.begin
+  Scenario Outline: View and manage recurring payments -- @1.1 
+    Given the user opens the SmartPay login page ... passed in 1.910s
+    And the user logs in with valid credentials ... failed in 0.203s
+    And a welcome message should be displayed ... skipped in 0.000s
+    And the user should be redirected to the dashboard ... skipped in 0.000s
+    And the user clicks the hamburger menu ... skipped in 0.000s
+    And the user clicks the recurring payments nav link ... skipped in 0.000s
+    When the user clicks on the "Subscriptions" tab ... skipped in 0.000s
+    Then the user sees recurring payments ... skipped in 0.000s
+    And the user should have the option to edit a recurring payment ... skipped in 0.000s
+    And the user has the option to cancel a recurring payment ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="F2_ManageRecurringPayments.Manage recurring payments" name="Modify and save recurring payment -- @1.1 " status="failed" time="2.252307"><error type="Error" message="Locator.fill: Error: strict mode violation: get_by_label(&quot;password&quot;) resolved to 2 elements:&#10;    1) &lt;input value=&quot;&quot; id=&quot;_r_2_&quot; type=&quot;password&quot; aria-invalid=&quot;false&quot; aria-label=&quot;password&quot; class=&quot;MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-dis1qg-MuiInputBase-input-MuiOutlinedInput-input&quot;/&gt; aka get_by_label(&quot;password&quot;, exact=True)&#10;    2) &lt;button tabindex=&quot;0&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot; title=&quot;Show password&quot; aria-label=&quot;Show password&quot; class=&quot;MuiButtonBase-root MuiIconButton-root MuiIconButton-edgeEnd MuiIconButton-sizeMedium css-14k3ael-MuiButtonBase-root-MuiIconButton-root&quot;&gt;…&lt;/button&gt; aka get_by_label(&quot;Show password&quot;)&#10;&#10;Call log:&#10;  - waiting for get_by_label(&quot;password&quot;)&#10;">
+<![CDATA[
+Failing step: And the user logs in with valid credentials ... failed in 0.283s
+Location: features/F2_ManageRecurringPayments.feature:5
+Traceback (most recent call last):
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\behave\model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\behave\matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "steps\common_steps.py", line 20, in step_user_logs_in_with_valid_credentials
+    login_page.enter_password("Test@1234")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\smartpay\smartpay\qa-automation\smartpay-ui-tests-cucumber-python\pages\login_page.py", line 30, in enter_password
+    self.password_field.fill(password)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\sync_api\_generated.py", line 15795, in fill
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.fill(
+        ^^^^^^^^^^^^^^^^^^^^
+            value=value, timeout=timeout, noWaitAfter=no_wait_after, force=force
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_locator.py", line 208, in fill
+    return await self._frame.fill(self._selector, strict=True, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_frame.py", line 527, in fill
+    await self._channel.send("fill", locals_to_params(locals()))
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+    )
+    ^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Locator.fill: Error: strict mode violation: get_by_label("password") resolved to 2 elements:
+    1) <input value="" id="_r_2_" type="password" aria-invalid="false" aria-label="password" class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-dis1qg-MuiInputBase-input-MuiOutlinedInput-input"/> aka get_by_label("password", exact=True)
+    2) <button tabindex="0" type="button" aria-pressed="false" title="Show password" aria-label="Show password" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-edgeEnd MuiIconButton-sizeMedium css-14k3ael-MuiButtonBase-root-MuiIconButton-root">…</button> aka get_by_label("Show password")
+
+Call log:
+  - waiting for get_by_label("password")
+
+]]>
+</error><system-out>
+<![CDATA[
+@scenario.begin
+  Scenario Outline: Modify and save recurring payment -- @1.1 
+    Given the user opens the SmartPay login page ... passed in 1.969s
+    And the user logs in with valid credentials ... failed in 0.283s
+    And a welcome message should be displayed ... skipped in 0.000s
+    And the user should be redirected to the dashboard ... skipped in 0.000s
+    And the user clicks the hamburger menu ... skipped in 0.000s
+    And the user clicks the recurring payments nav link ... skipped in 0.000s
+    When the user edits a recurring payment ... skipped in 0.000s
+    And the edit pop-up appears ... skipped in 0.000s
+    And the user modifies the "Amount" to "30.00" ... skipped in 0.000s
+    And the user selects Save and Continue ... skipped in 0.000s
+    Then a success message is displayed ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="F2_ManageRecurringPayments.Manage recurring payments" name="Cancel editing or make no changes" status="failed" time="1.897232"><error type="Error" message="Locator.fill: Error: strict mode violation: get_by_label(&quot;password&quot;) resolved to 2 elements:&#10;    1) &lt;input value=&quot;&quot; id=&quot;_r_2_&quot; type=&quot;password&quot; aria-invalid=&quot;false&quot; aria-label=&quot;password&quot; class=&quot;MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-dis1qg-MuiInputBase-input-MuiOutlinedInput-input&quot;/&gt; aka get_by_label(&quot;password&quot;, exact=True)&#10;    2) &lt;button tabindex=&quot;0&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot; title=&quot;Show password&quot; aria-label=&quot;Show password&quot; class=&quot;MuiButtonBase-root MuiIconButton-root MuiIconButton-edgeEnd MuiIconButton-sizeMedium css-14k3ael-MuiButtonBase-root-MuiIconButton-root&quot;&gt;…&lt;/button&gt; aka get_by_label(&quot;Show password&quot;)&#10;&#10;Call log:&#10;  - waiting for get_by_label(&quot;password&quot;)&#10;">
+<![CDATA[
+Failing step: And the user logs in with valid credentials ... failed in 0.224s
+Location: features/F2_ManageRecurringPayments.feature:5
+Traceback (most recent call last):
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\behave\model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\behave\matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "steps\common_steps.py", line 20, in step_user_logs_in_with_valid_credentials
+    login_page.enter_password("Test@1234")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\smartpay\smartpay\qa-automation\smartpay-ui-tests-cucumber-python\pages\login_page.py", line 30, in enter_password
+    self.password_field.fill(password)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\sync_api\_generated.py", line 15795, in fill
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.fill(
+        ^^^^^^^^^^^^^^^^^^^^
+            value=value, timeout=timeout, noWaitAfter=no_wait_after, force=force
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_locator.py", line 208, in fill
+    return await self._frame.fill(self._selector, strict=True, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_frame.py", line 527, in fill
+    await self._channel.send("fill", locals_to_params(locals()))
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+    )
+    ^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Locator.fill: Error: strict mode violation: get_by_label("password") resolved to 2 elements:
+    1) <input value="" id="_r_2_" type="password" aria-invalid="false" aria-label="password" class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-dis1qg-MuiInputBase-input-MuiOutlinedInput-input"/> aka get_by_label("password", exact=True)
+    2) <button tabindex="0" type="button" aria-pressed="false" title="Show password" aria-label="Show password" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-edgeEnd MuiIconButton-sizeMedium css-14k3ael-MuiButtonBase-root-MuiIconButton-root">…</button> aka get_by_label("Show password")
+
+Call log:
+  - waiting for get_by_label("password")
+
+]]>
+</error><system-out>
+<![CDATA[
+@scenario.begin
+  Scenario: Cancel editing or make no changes
+    Given the user opens the SmartPay login page ... passed in 1.674s
+    And the user logs in with valid credentials ... failed in 0.224s
+    And a welcome message should be displayed ... skipped in 0.000s
+    And the user should be redirected to the dashboard ... skipped in 0.000s
+    And the user clicks the hamburger menu ... skipped in 0.000s
+    And the user clicks the recurring payments nav link ... skipped in 0.000s
+    When the user edits a recurring payment ... skipped in 0.000s
+    And the edit pop-up appears ... skipped in 0.000s
+    And the user selects Cancel in the edit dialog ... skipped in 0.000s
+    Then no updates are saved ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="F2_ManageRecurringPayments.Manage recurring payments" name="Cancelling an active recurring payment" status="failed" time="2.01303"><error type="Error" message="Locator.fill: Error: strict mode violation: get_by_label(&quot;password&quot;) resolved to 2 elements:&#10;    1) &lt;input value=&quot;&quot; id=&quot;_r_2_&quot; type=&quot;password&quot; aria-invalid=&quot;false&quot; aria-label=&quot;password&quot; class=&quot;MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-dis1qg-MuiInputBase-input-MuiOutlinedInput-input&quot;/&gt; aka get_by_label(&quot;password&quot;, exact=True)&#10;    2) &lt;button tabindex=&quot;0&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot; title=&quot;Show password&quot; aria-label=&quot;Show password&quot; class=&quot;MuiButtonBase-root MuiIconButton-root MuiIconButton-edgeEnd MuiIconButton-sizeMedium css-14k3ael-MuiButtonBase-root-MuiIconButton-root&quot;&gt;…&lt;/button&gt; aka get_by_label(&quot;Show password&quot;)&#10;&#10;Call log:&#10;  - waiting for get_by_label(&quot;password&quot;)&#10;">
+<![CDATA[
+Failing step: And the user logs in with valid credentials ... failed in 0.254s
+Location: features/F2_ManageRecurringPayments.feature:5
+Traceback (most recent call last):
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\behave\model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\behave\matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "steps\common_steps.py", line 20, in step_user_logs_in_with_valid_credentials
+    login_page.enter_password("Test@1234")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\smartpay\smartpay\qa-automation\smartpay-ui-tests-cucumber-python\pages\login_page.py", line 30, in enter_password
+    self.password_field.fill(password)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\sync_api\_generated.py", line 15795, in fill
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.fill(
+        ^^^^^^^^^^^^^^^^^^^^
+            value=value, timeout=timeout, noWaitAfter=no_wait_after, force=force
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_locator.py", line 208, in fill
+    return await self._frame.fill(self._selector, strict=True, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_frame.py", line 527, in fill
+    await self._channel.send("fill", locals_to_params(locals()))
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+    )
+    ^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Locator.fill: Error: strict mode violation: get_by_label("password") resolved to 2 elements:
+    1) <input value="" id="_r_2_" type="password" aria-invalid="false" aria-label="password" class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-dis1qg-MuiInputBase-input-MuiOutlinedInput-input"/> aka get_by_label("password", exact=True)
+    2) <button tabindex="0" type="button" aria-pressed="false" title="Show password" aria-label="Show password" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-edgeEnd MuiIconButton-sizeMedium css-14k3ael-MuiButtonBase-root-MuiIconButton-root">…</button> aka get_by_label("Show password")
+
+Call log:
+  - waiting for get_by_label("password")
+
+]]>
+</error><system-out>
+<![CDATA[
+@scenario.begin
+  Scenario: Cancelling an active recurring payment
+    Given the user opens the SmartPay login page ... passed in 1.759s
+    And the user logs in with valid credentials ... failed in 0.254s
+    And a welcome message should be displayed ... skipped in 0.000s
+    And the user should be redirected to the dashboard ... skipped in 0.000s
+    And the user clicks the hamburger menu ... skipped in 0.000s
+    And the user clicks the recurring payments nav link ... skipped in 0.000s
+    When the user selects to cancel an active recurring payment ... skipped in 0.000s
+    And a cancellation prompt appears to confirm ... skipped in 0.000s
+    And the user selects Confirm ... skipped in 0.000s
+    Then a success message will be displayed ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="F2_ManageRecurringPayments.Manage recurring payments" name="Attempting to cancel a cancelled payment" status="failed" time="2.293884"><error type="Error" message="Locator.fill: Error: strict mode violation: get_by_label(&quot;password&quot;) resolved to 2 elements:&#10;    1) &lt;input value=&quot;&quot; id=&quot;_r_2_&quot; type=&quot;password&quot; aria-invalid=&quot;false&quot; aria-label=&quot;password&quot; class=&quot;MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-dis1qg-MuiInputBase-input-MuiOutlinedInput-input&quot;/&gt; aka get_by_label(&quot;password&quot;, exact=True)&#10;    2) &lt;button tabindex=&quot;0&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot; title=&quot;Show password&quot; aria-label=&quot;Show password&quot; class=&quot;MuiButtonBase-root MuiIconButton-root MuiIconButton-edgeEnd MuiIconButton-sizeMedium css-14k3ael-MuiButtonBase-root-MuiIconButton-root&quot;&gt;…&lt;/button&gt; aka get_by_label(&quot;Show password&quot;)&#10;&#10;Call log:&#10;  - waiting for get_by_label(&quot;password&quot;)&#10;">
+<![CDATA[
+Failing step: And the user logs in with valid credentials ... failed in 0.210s
+Location: features/F2_ManageRecurringPayments.feature:5
+Traceback (most recent call last):
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\behave\model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\behave\matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "steps\common_steps.py", line 20, in step_user_logs_in_with_valid_credentials
+    login_page.enter_password("Test@1234")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\smartpay\smartpay\qa-automation\smartpay-ui-tests-cucumber-python\pages\login_page.py", line 30, in enter_password
+    self.password_field.fill(password)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\sync_api\_generated.py", line 15795, in fill
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.fill(
+        ^^^^^^^^^^^^^^^^^^^^
+            value=value, timeout=timeout, noWaitAfter=no_wait_after, force=force
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_locator.py", line 208, in fill
+    return await self._frame.fill(self._selector, strict=True, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_frame.py", line 527, in fill
+    await self._channel.send("fill", locals_to_params(locals()))
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+    )
+    ^
+  File "C:\Users\Saurabh\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Locator.fill: Error: strict mode violation: get_by_label("password") resolved to 2 elements:
+    1) <input value="" id="_r_2_" type="password" aria-invalid="false" aria-label="password" class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-dis1qg-MuiInputBase-input-MuiOutlinedInput-input"/> aka get_by_label("password", exact=True)
+    2) <button tabindex="0" type="button" aria-pressed="false" title="Show password" aria-label="Show password" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-edgeEnd MuiIconButton-sizeMedium css-14k3ael-MuiButtonBase-root-MuiIconButton-root">…</button> aka get_by_label("Show password")
+
+Call log:
+  - waiting for get_by_label("password")
+
+]]>
+</error><system-out>
+<![CDATA[
+@scenario.begin
+  Scenario: Attempting to cancel a cancelled payment
+    Given the user opens the SmartPay login page ... passed in 2.084s
+    And the user logs in with valid credentials ... failed in 0.210s
+    And a welcome message should be displayed ... skipped in 0.000s
+    And the user should be redirected to the dashboard ... skipped in 0.000s
+    And the user clicks the hamburger menu ... skipped in 0.000s
+    And the user clicks the recurring payments nav link ... skipped in 0.000s
+    When the user selects to cancel a recurring payment with status Cancelled ... skipped in 0.000s
+    Then no cancellation modal appears ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>
